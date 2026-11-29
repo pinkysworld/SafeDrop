@@ -72,12 +72,12 @@
       <div class="container">
         <div class="section-head reveal"><div><div class="section-label">System layers</div><h2>Architecture layers</h2><p>From storage primitives at the bottom to user-facing explanation surfaces at the top.</p></div></div>
         <div class="card-grid">
-          <article class="feature-card card-accent-blue reveal"><div class="feature-icon blue">&#128451;</div><div class="kicker">Layer 1</div><h3>Content-addressed storage</h3><p>Chunking, deduplication, deterministic manifests. Every file becomes a Merkle tree with a stable root hash that anchors the entire evidence chain.</p></article>
-          <article class="feature-card card-accent-mint reveal"><div class="feature-icon mint">&#128209;</div><div class="kicker">Layer 2</div><h3>Evidence &amp; audit</h3><p>Append-only audit log, signed segment receipts, delivery confirmations, and exportable evidence bundles. Useful before any ZK wrappers are added.</p></article>
+          <article class="feature-card card-accent-blue reveal"><div class="feature-icon blue">&#128451;</div><div class="kicker">Layer 1</div><h3>Content-addressed storage</h3><p>Chunking, deduplication, deterministic manifests. Every file gets a deterministic manifest of BLAKE3 chunk hashes.</p></article>
+          <article class="feature-card card-accent-mint reveal"><div class="feature-icon mint">&#128209;</div><div class="kicker">Layer 2</div><h3>Evidence &amp; audit</h3><p>Append-only audit log with checkpoint hashing and delivery receipts based on BLAKE3 hashes (not signed). Signed receipts and exportable evidence bundles are planned.</p></article>
           <article class="feature-card card-accent-gold reveal"><div class="feature-icon gold">&#128279;</div><div class="kicker">Layer 3</div><h3>Share lifecycle</h3><p>Link creation, capability tokens, expiry enforcement, resumable transfers, and revocation. Each state transition emits an audit event.</p></article>
-          <article class="feature-card card-accent-rose reveal"><div class="feature-icon rose">&#127760;</div><div class="kicker">Layer 4</div><h3>Reachability</h3><p>UPnP/NAT-PMP port mapping, signed external probes, ICE hole-punching, dynamic DNS binding, and encrypted relay fallback.</p></article>
-          <article class="feature-card card-accent-violet reveal"><div class="feature-icon violet">&#128065;</div><div class="kicker">Layer 5</div><h3>Privacy &amp; policy</h3><p>Metadata aliases, size bucketing, timestamp coarsening, consent tracking, and regulatory-compliant export bundles.</p></article>
-          <article class="feature-card reveal"><div class="feature-icon blue">&#128172;</div><div class="kicker">Layer 6</div><h3>Explanation surface</h3><p>Human-readable evidence cards, admin dashboard, status explanations, and operator trust interface. Explain, never hide.</p></article>
+          <article class="feature-card card-accent-rose reveal"><div class="feature-icon rose">&#127760;</div><div class="kicker">Layer 4</div><h3>Reachability</h3><p>Implemented: UPnP/NAT-PMP port mapping and an external TCP reachability probe. Planned: signed probes, ICE hole-punching, dynamic DNS binding and an encrypted relay (currently a skeleton).</p></article>
+          <article class="feature-card card-accent-violet reveal"><div class="feature-icon violet">&#128065;</div><div class="kicker">Layer 5</div><h3>Privacy &amp; policy (planned)</h3><p>Metadata aliases, size bucketing, timestamp coarsening, consent tracking, and regulatory-compliant export bundles.</p></article>
+          <article class="feature-card reveal"><div class="feature-icon blue">&#128172;</div><div class="kicker">Layer 6</div><h3>Explanation surface (planned)</h3><p>Human-readable evidence cards, admin dashboard, status explanations, and operator trust interface. Explain, never hide.</p></article>
         </div>
       </div>
     </section>
@@ -92,11 +92,11 @@
     </section>
     <section class="section">
       <div class="container">
-        <div class="section-head reveal"><div><div class="section-label">Security</div><h2>Threat model highlights</h2><p>The threat model covers network adversaries, storage compromise, relay trust, and metadata inference.</p></div></div>
+        <div class="section-head reveal"><div><div class="section-label">Security</div><h2>Threat model: design goals</h2><p>These are design goals from the threat model. None of them is implemented yet: the current pre-alpha has no encryption, no TLS and no authentication on admin endpoints.</p></div></div>
         <div class="card-grid reveal">
-          <article class="info-card card-accent-rose"><div class="kicker">Network</div><h3>Path integrity</h3><p>Every reachability path is signed and bound to the session. Man-in-the-middle attacks are detected through certificate pinning and signed probes.</p></article>
-          <article class="info-card card-accent-gold"><div class="kicker">Storage</div><h3>At-rest protection</h3><p>Envelope encryption with per-object keys. Deletion uses crypto-shredding with attested key destruction events.</p></article>
-          <article class="info-card card-accent-violet"><div class="kicker">Relay</div><h3>Zero-knowledge relay</h3><p>The relay sees only encrypted ciphertext and blinded session identifiers. No file contents or metadata are exposed to the relay operator.</p></article>
+          <article class="info-card card-accent-rose"><div class="kicker">Network</div><h3>Path integrity (planned)</h3><p>Goal: bind each reachability path to the session and detect man-in-the-middle attacks, for example through certificate pinning and signed probes. Not implemented.</p></article>
+          <article class="info-card card-accent-gold"><div class="kicker">Storage</div><h3>At-rest protection (planned)</h3><p>Goal: envelope encryption with per-object keys and deletion by crypto-shredding. Not implemented; stored chunks are currently unencrypted.</p></article>
+          <article class="info-card card-accent-violet"><div class="kicker">Relay</div><h3>Zero-knowledge relay (planned)</h3><p>Goal: a relay that sees only ciphertext and blinded session identifiers. The current relay is a skeleton without encryption.</p></article>
         </div>
       </div>
     </section>
@@ -112,7 +112,7 @@
       <div class="footer-grid">
         <div>
           <div class="footer-title">SafeDrop</div>
-          <p>Home-hosted secure file sharing with proof-carrying delivery, reachability evidence, and explanation-first design.</p>
+          <p>Home-hosted secure file sharing with proof-carrying delivery, reachability evidence, and a planned explanation-first design.</p>
         </div>
         <div>
           <div class="footer-title">Project</div>
@@ -133,7 +133,6 @@
           <ul>
             <li><a href="https://github.com/pinkysworld/SafeDrop" target="_blank" rel="noopener noreferrer">GitHub Repository</a></li>
             <li><a href="https://github.com/pinkysworld/SafeDrop/issues" target="_blank" rel="noopener noreferrer">Report Issues</a></li>
-            <li><a href="https://github.com/pinkysworld/SafeDrop/discussions" target="_blank" rel="noopener noreferrer">Discussions</a></li>
           </ul>
         </div>
       </div>
